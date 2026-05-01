@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div class="auth-card dashboard-card">
+        <h1>Authentication Result</h1>
+        <p class="subtitle">Welcome, <strong th:text="${username}"></strong></p>
+
+        <div class="result-box" th:text="${authResult}"></div>
+
+        <p class="foot-text">Your password is never stored in plain text. BCrypt hash is saved in the database.</p>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

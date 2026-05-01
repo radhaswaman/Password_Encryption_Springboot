@@ -1,0 +1,130 @@
+:root {
+    --bg-1: #f6f1de;
+    --bg-2: #dbe8d8;
+    --card: #fffdf7;
+    --ink: #1f2a1f;
+    --accent: #2f7f5f;
+    --accent-dark: #1f5d45;
+    --danger: #b42318;
+    --ok: #117a37;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1));
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: min(94vw, 420px);
+    background: var(--card);
+    border-radius: 16px;
+    padding: 26px;
+    border: 1px solid #d9d9d9;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-card {
+    width: min(94vw, 520px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+}
+
+.subtitle {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #445144;
+}
+
+label {
+    display: block;
+    margin: 10px 0 6px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c8d0c8;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    background: #fbfcf8;
+}
+
+button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.foot-text {
+    margin-top: 14px;
+    font-size: 0.94rem;
+}
+
+.foot-text a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error {
+    color: var(--danger);
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+}
+
+.success {
+    color: var(--ok);
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+}
+
+.result-box {
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #b9d8c6;
+    background: #edf8f1;
+    font-weight: 600;
+}
+
+@media (max-width: 520px) {
+    .auth-card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 1.45rem;
+    }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="subtitle">Register with a secure password. It will be stored using BCrypt encryption.</p>
+
+        <form th:action="@{/register}" th:object="${registerRequest}" method="post">
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" placeholder="Enter username" required>
+            <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" placeholder="Enter password" required>
+            <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+            <p class="error" th:if="${registrationError}" th:text="${registrationError}"></p>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="foot-text">Already registered? <a th:href="@{/login}">Go to Login</a></p>
+    </div>
+</div>
+</body>
+</html>
